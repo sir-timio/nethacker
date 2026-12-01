@@ -1,0 +1,27 @@
+name: NetHackers public evaluation
+on:
+  push:
+    branches: ['arena-eval-525ad7c11f']
+permissions:
+  contents: read
+jobs:
+  dwarf-valkyrie:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Fetch the submitted bot
+        run: |
+          git init -q checkout
+          git -C checkout fetch --depth 1 https://github.com/sir-timio/nethacker.git 767a3ad3de96f95764ed3b7bd3289f94fb31c8bb
+          mkdir solution
+          git -C checkout archive FETCH_HEAD | tar -x -C solution
+      - name: Score the 15 public dungeons in the pinned arena
+        run: |
+          python3 -m venv "$RUNNER_TEMP/net"
+          "$RUNNER_TEMP/net/bin/pip" install 'git+https://github.com/dunnolab/nethackers.git@2461075b5b42dcd58da1dc0ebad6f674b50590aa'
+          "$RUNNER_TEMP/net/bin/nethackers" eval "$PWD/solution" --objective val-dwa-law-fem --image ghcr.io/dunnolab/nethackers-arena@sha256:202125426ccd8984bb4b640240ce72d3d8154fb6652eadb44719bfe3d584274a > evidence.json
+          python3 -c 'import json; d=json.load(open("evidence.json")); assert d["episodes"] == 15; print(d["mean_progress"])'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nethackers-evidence
+          path: evidence.json
