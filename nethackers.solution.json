@@ -1,0 +1,12 @@
+{
+  "schema": "nethackers.solution/v1",
+  "name": "dwarf-valkyrie-expedition",
+  "root": ".",
+  "parents": [
+    "github.com/Atlantic83/nethacker@e896a8822591427851b6e15323ef2688be5d210e"
+  ],
+  "entrypoint": "bot.py",
+  "influences": [
+    "github.com/tabt/nethacker@72dd9b522e45d91c4cfe28a534079ed9b90e2ea4"
+  ]
+}
