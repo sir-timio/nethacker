@@ -1,0 +1,131 @@
+{
+  "engines": {
+    "arc_female": {
+      "folder": "arc_female",
+      "module": "adapter_nhbot_v3"
+    },
+    "arc_male": {
+      "folder": "arc_male",
+      "module": "adapter",
+      "profile": "roles"
+    },
+    "barbarian": {
+      "folder": "barbarian",
+      "module": "arena_adapter"
+    },
+    "cav_dwarf": {
+      "folder": "cav_dwarf",
+      "module": "adapter",
+      "profile": "roles"
+    },
+    "cav_human": {
+      "folder": "cav_human",
+      "module": "adapter_dt448_main",
+      "profile": "roles_dt448"
+    },
+    "default_vk_s25": {
+      "folder": "default_vk_s25",
+      "module": "adapter_pf_vk_s25"
+    },
+    "default_vlom_9ef4063": {
+      "folder": "default_vlom_9ef4063",
+      "module": "adapter_pf_vlom_9ef4063"
+    },
+    "elf_priest_f": {
+      "folder": "elf_priest_f",
+      "module": "adapter",
+      "profile": "roles"
+    },
+    "elf_priest_m": {
+      "folder": "elf_priest_m",
+      "module": "adapter_priest6ce_v3_enchant"
+    },
+    "elf_ranger": {
+      "folder": "elf_ranger",
+      "module": "arena_adapter"
+    },
+    "general": {
+      "folder": "general",
+      "module": "adapter",
+      "profile": "roles"
+    },
+    "human_digger": {
+      "folder": "human_digger",
+      "module": "arena_adapter"
+    },
+    "human_healer": {
+      "folder": "human_healer",
+      "module": "arena_adapter"
+    },
+    "human_healer_f": {
+      "folder": "human_healer_f",
+      "module": "arena_adapter"
+    },
+    "human_law": {
+      "folder": "human_law",
+      "module": "adapter_valk79297_armor",
+      "profile": "roles_valk79297_armor"
+    },
+    "human_neu": {
+      "folder": "human_neu",
+      "module": "adapter_valk79297_v3_armor"
+    },
+    "human_rogue": {
+      "folder": "human_rogue",
+      "module": "adapter",
+      "profile": "roles"
+    },
+    "human_wizard": {
+      "folder": "human_wizard",
+      "module": "adapter_pf_base"
+    },
+    "lawful_monk": {
+      "folder": "lawful_monk",
+      "module": "arena_adapter"
+    },
+    "neutral_monk": {
+      "folder": "neutral_monk",
+      "module": "arena_adapter"
+    },
+    "samurai": {
+      "folder": "samurai",
+      "module": "arena_adapter"
+    },
+    "tourist": {
+      "folder": "tourist",
+      "module": "adapter_pf_dtad7a"
+    }
+  },
+  "identities": {
+    "arc-dwa-law-fem": "arc_female",
+    "arc-dwa-law-mal": "arc_male",
+    "arc-hum-neu-fem": "human_digger",
+    "arc-hum-neu-mal": "human_digger",
+    "bar-hum-neu-fem": "barbarian",
+    "bar-hum-neu-mal": "barbarian",
+    "cav-dwa-law-fem": "cav_dwarf",
+    "cav-dwa-law-mal": "cav_dwarf",
+    "cav-hum-neu-fem": "cav_human",
+    "cav-hum-neu-mal": "cav_human",
+    "hea-gno-neu-fem": "default_vlom_9ef4063",
+    "hea-gno-neu-mal": "default_vlom_9ef4063",
+    "hea-hum-neu-fem": "human_healer_f",
+    "hea-hum-neu-mal": "human_healer",
+    "mon-hum-law-mal": "lawful_monk",
+    "mon-hum-neu-fem": "neutral_monk",
+    "mon-hum-neu-mal": "neutral_monk",
+    "pri-elf-cha-fem": "elf_priest_f",
+    "pri-elf-cha-mal": "elf_priest_m",
+    "ran-elf-cha-fem": "elf_ranger",
+    "rog-hum-cha-fem": "human_rogue",
+    "rog-hum-cha-mal": "human_rogue",
+    "sam-hum-law-fem": "samurai",
+    "sam-hum-law-mal": "default_vk_s25",
+    "tou-hum-neu-fem": "tourist",
+    "tou-hum-neu-mal": "tourist",
+    "val-hum-law-fem": "human_law",
+    "val-hum-neu-fem": "human_neu",
+    "wiz-hum-neu-fem": "human_wizard",
+    "wiz-hum-neu-mal": "human_wizard"
+  }
+}
