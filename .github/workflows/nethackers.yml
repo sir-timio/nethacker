@@ -1,0 +1,72 @@
+name: Evaluate 20 NetHack attempts
+on:
+  push:
+    branches: ['evaluate-20-684fe735']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - variant: dive10
+            commit: 38589085fd3eb9b7a07e3ad5742be1e0f44f1d3a
+          - variant: dive5
+            commit: 65e27a31ac94535f33d2ba1ff51502e531fb2c79
+          - variant: dive6
+            commit: 06aa3bd1cf4e79f3bb6b7b4a758fd8d80683c8ec
+          - variant: dive6-exact-prayer
+            commit: 9101010f4b66b655d9861b7b19c64e564ffda17b
+          - variant: dive6-fed
+            commit: b8f5dadb1163feca3b32ce355c18cd9e29183244
+          - variant: dive6-hole-cycle
+            commit: ef40d0ac293d4d0623f91619026b40aea4edd5ca
+          - variant: dive6-keep-boots
+            commit: 8be1f48484ea8a2a587122f33a08063972ef6733
+          - variant: dive6-medusa-hop
+            commit: 554b4d82d435663ae7b05675323fcac2a7ae168f
+          - variant: dive6-no-mines
+            commit: ef2ca4f4102450c0fccbe59f6a26706f5b2825e8
+          - variant: dive6-no-pet
+            commit: 42287db967e2cc377128a10be598d9aaeec4e97b
+          - variant: dive6-rested
+            commit: 43e10cfc902b952d9bd921f577e007761c2486a8
+          - variant: dive6-safe-dips
+            commit: f29a6fa27a0c54535bbc2ede80c732cc61205e38
+          - variant: dive6-sokoban-trip
+            commit: c28d3f8f3d5db2856291ca7c1658a11bcf409435
+          - variant: dive7
+            commit: 334652334de6a243bc132d89310dd700ea86a429
+          - variant: dive7-early-hunt
+            commit: 43f03c875d74705dd3fc893e48c603ab7c1b1ebd
+          - variant: dive7-early-trigger
+            commit: 048307717f07229c8870c0b83764e5a37388da7f
+          - variant: dive7-no-early-detour
+            commit: 9cc5d59cef2f374ae04c2654e7633c2c75fcfec1
+          - variant: dive7-pick-trip
+            commit: d89d6c0d155f82a51f41bf59b563e91738262f2a
+          - variant: dive7-skip-sokoban
+            commit: be90df546c681dabc07a7548f236b585423ed600
+          - variant: dive9
+            commit: 55d17a3eedf5385e344e37d0ee23d47d11ff6f24
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Fetch this attempt
+        run: |
+          git init -q checkout
+          git -C checkout fetch --depth 1 https://github.com/sir-timio/nethacker.git ${{ matrix.commit }}
+          mkdir solution
+          git -C checkout archive FETCH_HEAD | tar -x -C solution
+      - name: Score 15 official public dungeons
+        run: |
+          python3 -m venv "$RUNNER_TEMP/net"
+          "$RUNNER_TEMP/net/bin/pip" install 'git+https://github.com/dunnolab/nethackers.git@2461075b5b42dcd58da1dc0ebad6f674b50590aa'
+          "$RUNNER_TEMP/net/bin/nethackers" eval "$PWD/solution" --objective val-hum-law-fem --image ghcr.io/dunnolab/nethackers-arena@sha256:202125426ccd8984bb4b640240ce72d3d8154fb6652eadb44719bfe3d584274a > evidence.json
+          python3 -c 'import json; d=json.load(open("evidence.json")); assert d["episodes"] == 15; print(d["mean_progress"])'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ matrix.variant }}
+          path: evidence.json
