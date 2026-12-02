@@ -1,0 +1,34 @@
+name: Evaluate 20 NetHack attempts
+on:
+  push:
+    branches: ['retry-keep-boots-405ea24d']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - variant: dive6-keep-boots
+            commit: 3ddfa30f8271d6209f5b15084a91846e8ad427ab
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Fetch this attempt
+        run: |
+          git init -q checkout
+          git -C checkout fetch --depth 1 https://github.com/sir-timio/nethacker.git ${{ matrix.commit }}
+          mkdir solution
+          git -C checkout archive FETCH_HEAD | tar -x -C solution
+      - name: Score 15 official public dungeons
+        run: |
+          python3 -m venv "$RUNNER_TEMP/net"
+          "$RUNNER_TEMP/net/bin/pip" install 'git+https://github.com/dunnolab/nethackers.git@2461075b5b42dcd58da1dc0ebad6f674b50590aa'
+          "$RUNNER_TEMP/net/bin/nethackers" eval "$PWD/solution" --objective val-hum-law-fem --image ghcr.io/dunnolab/nethackers-arena@sha256:202125426ccd8984bb4b640240ce72d3d8154fb6652eadb44719bfe3d584274a > evidence.json
+          python3 -c 'import json; d=json.load(open("evidence.json")); assert d["episodes"] == 15; print(d["mean_progress"])'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ matrix.variant }}
+          path: evidence.json
